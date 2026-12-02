@@ -1,0 +1,29 @@
+FROM ubuntu:26.04
+
+ARG VERSION=master
+
+# COPY --from=certs certificate.pem /etc/pki/ca-trust/source/anchors/certificate.crt
+# RUN update-ca-trust extract
+
+RUN \
+--mount=type=cache,target=/var/cache/apt,sharing=locked \
+--mount=type=cache,target=/var/lib/apt,sharing=locked \
+apt-get -y update
+
+RUN \
+--mount=type=cache,target=/var/cache/apt,sharing=locked \
+--mount=type=cache,target=/var/lib/apt,sharing=locked \
+apt-get -y --no-install-recommends install \
+apache2 apache2-dev bc ca-certificates curl g++ gawk gcc git init iproute2 iptables iputils-ping ksmtuned less lsb-release \
+openssh-server openssl python3-pip sqlite3 sudo systemd tar tcpdump unzip vim wget
+
+# mysql-server 
+
+RUN git clone --depth 1 --single-branch -b ${VERSION} https://opendev.org/openstack/devstack /devstack
+WORKDIR /devstack
+
+COPY local.conf /devstack/
+RUN /devstack/tools/create-stack-user.sh
+RUN chown -R stack:stack /devstack
+
+CMD ["/sbin/init"]
