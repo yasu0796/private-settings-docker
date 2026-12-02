@@ -21,6 +21,7 @@ app/node/nanoclaw/workspace/*
 !app/node/nanoclaw/workspace/.gitkeep
 app/node/opencode/workspace/*
 !app/node/opencode/workspace/.gitkeep
+app/openstack/devstack*/devstack.env
 app/rust/claw-code/claw-code.env
 app/rust/claw-code/workspace/*
 !app/rust/claw-code/workspace/.gitkeep
