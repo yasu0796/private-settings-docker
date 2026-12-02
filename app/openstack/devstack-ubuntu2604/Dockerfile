@@ -25,5 +25,6 @@ WORKDIR /devstack
 COPY local.conf /devstack/
 RUN /devstack/tools/create-stack-user.sh
 RUN chown -R stack:stack /devstack
+RUN git config --global --add safe.directory /devstack
 
 CMD ["/sbin/init"]
