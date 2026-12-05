@@ -25,3 +25,5 @@ If you need to change for some reason, use the following command.
 sed -i 's,http://archive.ubuntu.com/ubuntu/,http://ftp.tsukuba.wide.ad.jp/Linux/ubuntu/,' /etc/apt/sources.list.d/ubuntu.sources
 sed -i 's,http://ports.ubuntu.com/ubuntu-ports/,http://ftp.udx.icscoe.jp/Linux/ubuntu-ports/,' /etc/apt/sources.list.d/ubuntu.sources
 ```
+
+To use https, need to install ca-certificates in the container.
