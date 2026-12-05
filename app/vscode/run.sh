@@ -1,6 +1,5 @@
 #!/bin/sh
-docker pull quay.io/fedora/fedora:45
-docker compose build
+docker compose build --pull
 
 docker compose up -d
 docker compose logs -f 
