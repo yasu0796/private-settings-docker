@@ -8,6 +8,10 @@
 
 So set browser language to English instead of Japanese.
 
+- [&quot;Signature verification failed with 'UnknownError' error&quot; when installing any extension · Issue #338194 · microsoft/vscode](https://github.com/microsoft/vscode/issues/338194)
+
+Need `openssl3-libs`
+
 ## Memo
 
 ```
