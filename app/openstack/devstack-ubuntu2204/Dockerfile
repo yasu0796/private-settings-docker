@@ -30,8 +30,16 @@ WORKDIR /devstack
 COPY local.conf /devstack/
 RUN { \
       echo ""; \
-      echo "REQUIREMENTS_BRANCH=${VERSION}"; \
+      echo "CINDER_BRANCH=${VERSION}"; \
+      echo "GLANCE_BRANCH=${VERSION}"; \
+      echo "HORIZON_BRANCH=${VERSION}"; \
       echo "KEYSTONE_BRANCH=${VERSION}"; \
+      echo "KEYSTONECLIENT_BRANCH=${VERSION}"; \
+      echo "NOVA_BRANCH=${VERSION}"; \
+      echo "NOVACLIENT_BRANCH=${VERSION}"; \
+      echo "NEUTRON_BRANCH=${VERSION}"; \
+      echo "REQUIREMENTS_BRANCH=${VERSION}"; \
+      echo "SWIFT_BRANCH=${VERSION}"; \
     } >> /devstack/local.conf
 
 RUN /devstack/tools/create-stack-user.sh
