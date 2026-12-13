@@ -42,6 +42,17 @@ RUN { \
       echo "SWIFT_BRANCH=${VERSION}"; \
     } >> /devstack/local.conf
 
+RUN ARCH="${TARGETARCH:-$(uname -m)}"; \
+    if [ "$ARCH" = "arm64" ] || [ "$ARCH" = "aarch64" ]; then \
+      { \
+        echo ""; \
+        echo "# [[post-config|/etc/nova/nova.conf]]"; \
+        echo "# [libvirt]"; \
+        echo "# cpu_mode = custom"; \
+        echo "# cpu_model = cortex-a53"; \
+      } >> /devstack/local.conf; \
+    fi
+
 RUN /devstack/tools/create-stack-user.sh
 RUN chown -R stack:stack /devstack
 RUN git config --global --add safe.directory /devstack

@@ -19,6 +19,18 @@ RUN git clone --depth 1 --single-branch -b ${VERSION} https://opendev.org/openst
 WORKDIR /devstack
 
 COPY local.conf /devstack/
+
+RUN ARCH="${TARGETARCH:-$(uname -m)}"; \
+    if [ "$ARCH" = "arm64" ] || [ "$ARCH" = "aarch64" ]; then \
+      { \
+        echo ""; \
+        echo "# [[post-config|/etc/nova/nova.conf]]"; \
+        echo "# [libvirt]"; \
+        echo "# cpu_mode = custom"; \
+        echo "# cpu_model = cortex-a53"; \
+      } >> /devstack/local.conf; \
+    fi
+
 RUN /devstack/tools/create-stack-user.sh
 RUN chown -R 1000:1000 /devstack
 RUN git config --global --add safe.directory /devstack
