@@ -6,6 +6,9 @@ ARG VERSION=master
 # RUN update-ca-trust extract
 
 RUN \
+sed -i 's,http://archive.ubuntu.com/ubuntu/,http://ftp.udx.icscoe.jp/Linux/ubuntu/,' /etc/apt/sources.list.d/ubuntu.sources
+
+RUN \
 --mount=type=cache,target=/var/cache/apt,sharing=locked \
 --mount=type=cache,target=/var/lib/apt,sharing=locked \
 apt-get -y update
