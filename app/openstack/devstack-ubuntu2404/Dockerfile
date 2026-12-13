@@ -19,7 +19,7 @@ RUN \
 --mount=type=cache,target=/var/lib/apt,sharing=locked \
 apt-get -y --no-install-recommends install \
 apache2 apache2-dev bc ca-certificates curl g++ gawk gcc git init iproute2 iptables iputils-ping ksmtuned less lsb-release \
-openssh-server openssl python3-pip sqlite3 sudo systemd tar tcpdump unzip vim wget
+memcached mysql-client openssh-server openssl python3-pip sqlite3 sudo systemd tar tcpdump unzip uwsgi uwsgi-plugin-python3 vim wget
 
 # mysql-server 
 
