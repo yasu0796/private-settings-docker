@@ -3,7 +3,7 @@ services:
  server:
   image: ghcr.io/ggml-org/llama.cpp:server
   ports:
-   - 8080:8080
+   - 9931:8080
   env_file:
    - ./llama.env
   volumes:
@@ -12,7 +12,7 @@ services:
   image: ghcr.io/ggml-org/llama.cpp:server-cuda13
   platform: linux/amd64
   ports:
-   - 8080:8080
+   - 9931:8080
   env_file:
    - ./llama.env
   volumes:
@@ -27,7 +27,7 @@ services:
   image: ghcr.io/ggml-org/llama.cpp:server-cuda12
   platform: linux/amd64
   ports:
-   - 8080:8080
+   - 9931:8080
   env_file:
    - ./llama.env
   volumes:
