@@ -17,7 +17,7 @@ Please modify local.conf as needed.
 
 ### Change version
 
-By default, the development version will be installed. If you want to change this, edit the compose.yaml or Dockerfile.
+By default, the development version will be installed. If you want to change this, edit the devstack.env.
 
 - [Branches - devstack - OpenDev: Free Software Needs Free Tools](https://opendev.org/openstack/devstack/branches)
 
