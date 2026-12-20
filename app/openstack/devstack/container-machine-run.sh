@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 cp -n devstack_org.env devstack.env
 source devstack.env
 

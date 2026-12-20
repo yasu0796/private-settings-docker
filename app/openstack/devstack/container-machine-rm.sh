@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 source devstack.env
 
 IMAGE_NAME="mydevstack"
