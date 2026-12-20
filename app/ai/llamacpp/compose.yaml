@@ -55,7 +55,7 @@ services:
         capabilities: [all]
 networks:
  default:
-  enable_ipv6: false
+  enable_ipv6: true
   ipam:
    config:
     - subnet: 10.255.89.240/29
