@@ -26,8 +26,7 @@ services:
  bench-cuda13:
   image: ghcr.io/ggml-org/llama.cpp:full-cuda13
   platform: linux/amd64
-  command: "--bench --version"
-  # command: ["--bench", "--progress", "-m", "/models/gemma-4-31B_q4_0-it.gguf"]
+  command: ["--bench", "--progress", "-m", "${LLAMA_ARG_MODEL}"]
   env_file:
    - ./llama.env
   volumes:
