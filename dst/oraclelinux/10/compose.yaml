@@ -9,4 +9,4 @@ networks:
   enable_ipv6: true
   ipam:
    config:
-    - subnet: 10.255.95.184/29
+    - subnet: 10.255.139.24/29
