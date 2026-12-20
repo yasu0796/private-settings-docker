@@ -1,5 +1,5 @@
-#!/bin/bash
+#!/bin/sh
 cp -n llama_org.env llama.env
+. ./llama.env
 
-source ./llama.env
-docker compose run --rm bench-cuda12
+docker compose run --pull always --rm bench"${IMAGE_TYPE}"
